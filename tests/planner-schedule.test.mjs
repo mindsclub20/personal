@@ -127,3 +127,15 @@ test("planner links to university manipulator kinematics and primary board refer
   assert.ok(workspace.includes("https://micropython.org/download/ARDUINO_NANO_ESP32/"));
   assert.ok(workspace.includes("https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html"));
 });
+
+
+test("Friday includes the ideal differential-drive velocity equations and their no-slip assumption", () => {
+  assert.ok(workspace.includes("v = (r/2)(φ̇R + φ̇L)"));
+  assert.ok(workspace.includes("yaw rate Ω = (r/L)(φ̇R − φ̇L)"));
+  assert.ok(workspace.includes("it assumes rolling without slipping"));
+});
+
+test("planner links to beginner differential-drive motion and Northwestern odometry references", () => {
+  assert.ok(workspace.includes("https://www.roboticsbook.org/S52_diffdrive_actions"));
+  assert.ok(workspace.includes("https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/"));
+});
