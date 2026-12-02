@@ -100,7 +100,7 @@ test("Volume 5 distinguishes ideal differential-drive wheel-speed patterns and o
 test("planner provides primary-source references for wheel motion, kinematics, and stability", () => {
   assert.ok(workspace.includes("https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-with-wheels/"));
   assert.ok(workspace.includes("https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-1-wheeled-mobile-robots/"));
-  assert.ok(workspace.includes("https://control.ros.org/master/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html"));
+  assert.ok(workspace.includes("https://control.ros.org/lyrical/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html"));
   assert.ok(workspace.includes("https://web.mae.ufl.edu/designlab/Class%20Projects/Background%20Information/Center%20of%20gravity.htm"));
 });
 
@@ -139,4 +139,12 @@ test("Friday includes the ideal differential-drive velocity equations and their 
 test("planner links to beginner differential-drive motion and Northwestern odometry references", () => {
   assert.ok(workspace.includes("https://www.roboticsbook.org/S52_diffdrive_actions"));
   assert.ok(workspace.includes("https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/"));
+});
+
+test("Friday explains encoder tick-to-distance odometry with documented counts per wheel revolution", () => {
+  assert.ok(workspace.includes("encoder tick-to-distance Δs = 2πr·Δn/C"));
+  assert.ok(workspace.includes("documented encoder counts per wheel revolution"));
+  assert.ok(workspace.includes("use the actual encoder counting convention and drivetrain documentation rather than guessing C"));
+  assert.ok(workspace.includes("centre travel ≈ (ΔsL + ΔsR)/2"));
+  assert.ok(workspace.includes("heading change ≈ (ΔsR − ΔsL)/L"));
 });
