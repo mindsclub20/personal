@@ -71,7 +71,7 @@ test("Friday introduces wheel odometry as an estimate and explains accumulated d
 test("EV3 Classroom is treated as a retired legacy tool with teacher-verified installation status", () => {
   assert.ok(workspace.includes("LEGO currently lists EV3 Classroom v1.5.0.1 on its retired-products download page"));
   assert.ok(workspace.includes("a prior help article's stated July 2026 download window has passed"));
-  assert.ok(workspace.includes("verify any new installation with the teacher"));
+  assert.ok(workspace.includes("any new installation must be checked with the teacher or school IT"));
   assert.ok(workspace.includes("EV3 Classroom remains the school default when already installed through the school"));
 });
 
