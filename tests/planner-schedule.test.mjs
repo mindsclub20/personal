@@ -113,7 +113,7 @@ test("Wednesday introduces manipulator links, joint types, degrees of freedom, a
 test("Thursday distinguishes stable Nano ESP32 firmware from preview indexes without recommending flashing", () => {
   assert.ok(workspace.includes("stable v1.29.0 (24 Aug 2026)"));
   assert.ok(workspace.includes("Arduino’s curated index lists preview build 20261102-v1.30.0 (2 Nov 2026)"));
-  assert.ok(workspace.includes("upstream MicroPython lists a newer 26 Nov preview"));
+  assert.ok(workspace.includes("upstream MicroPython lists the newer preview v1.30.0-preview.334.g6991212019 (26 Nov 2026)"));
   assert.ok(workspace.includes("previews are not required and no firmware flashing is part of this study plan"));
 });
 
@@ -147,4 +147,16 @@ test("Friday explains encoder tick-to-distance odometry with documented counts p
   assert.ok(workspace.includes("use the actual encoder counting convention and drivetrain documentation rather than guessing C"));
   assert.ok(workspace.includes("centre travel ≈ (ΔsL + ΔsR)/2"));
   assert.ok(workspace.includes("heading change ≈ (ΔsR − ΔsL)/L"));
+});
+
+
+test("Thursday describes the live EV3 Classroom listing without implying support", () => {
+  assert.ok(workspace.includes("LEGO currently lists EV3 Classroom v1.5.0.1 on its retired-products download page"));
+  assert.ok(workspace.includes("no maintenance, updates, fixes, security patches or technical support"));
+  assert.ok(workspace.includes("a prior help article's stated July 2026 download window has passed"));
+  assert.ok(workspace.includes("the listing is not a support guarantee"));
+});
+
+test("Friday links to a university encoder tick-to-distance odometry example", () => {
+  assert.ok(workspace.includes("https://robotics.caltech.edu/wiki/images/9/9a/CSME133a_Lab2_Instructions.pdf"));
 });
