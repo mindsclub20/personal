@@ -112,7 +112,7 @@ test("Wednesday introduces manipulator links, joint types, degrees of freedom, a
 
 test("Thursday distinguishes stable Nano ESP32 firmware from preview indexes without recommending flashing", () => {
   assert.ok(workspace.includes("stable v1.29.0 (24 Aug 2026)"));
-  assert.ok(workspace.includes("Arduino’s curated index lists preview build 20261102-v1.30.0 (2 Nov 2026)"));
+  assert.ok(workspace.includes("Arduino’s curated index lists preview build 20261117-v1.30.0-preview.298.g7622af7285 (17 Nov 2026)"));
   assert.ok(workspace.includes("upstream MicroPython lists the newer preview v1.30.0-preview.334.g6991212019 (26 Nov 2026)"));
   assert.ok(workspace.includes("previews are not required and no firmware flashing is part of this study plan"));
 });
