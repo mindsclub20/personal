@@ -110,10 +110,11 @@ test("Wednesday introduces manipulator links, joint types, degrees of freedom, a
   assert.ok(workspace.includes("two-link planar-arm geometry"));
 });
 
-test("Thursday distinguishes stable Nano ESP32 firmware from preview indexes without recommending flashing", () => {
-  assert.ok(workspace.includes("stable v1.29.0 (24 Aug 2026)"));
-  assert.ok(workspace.includes("Arduino’s curated index lists preview build 20261117-v1.30.0-preview.298.g7622af7285 (17 Nov 2026)"));
-  assert.ok(workspace.includes("upstream MicroPython lists the newer preview v1.30.0-preview.334.g6991212019 (26 Nov 2026)"));
+test("Thursday distinguishes the Arduino and upstream Nano ESP32 firmware indexes without recommending previews", () => {
+  assert.ok(workspace.includes("stable v1.29.0 (24 Aug 2026) remains the latest stable release"));
+  assert.ok(workspace.includes("Arduino’s curated index lists preview build 20261102-v1.30.0-preview.223.gc64f440d7c (2 Nov 2026)"));
+  assert.ok(workspace.includes("upstream MicroPython Nano ESP32 page lists the newer preview v1.30.0-preview.365.ga6c05fd7c9 (3 Dec 2026)"));
+  assert.ok(workspace.includes("These are distinct indexes and preview builds, not stable releases"));
   assert.ok(workspace.includes("previews are not required and no firmware flashing is part of this study plan"));
 });
 
@@ -159,4 +160,14 @@ test("Thursday describes the live EV3 Classroom listing without implying support
 
 test("Friday links to a university encoder tick-to-distance odometry example", () => {
   assert.ok(workspace.includes("https://robotics.caltech.edu/wiki/images/9/9a/CSME133a_Lab2_Instructions.pdf"));
+});
+
+
+test("Friday introduces beginner IMU concepts and sensor fusion with primary ROS references", () => {
+  assert.ok(workspace.includes("a three-axis accelerometer senses specific force (including gravity’s contribution)"));
+  assert.ok(workspace.includes("a three-axis gyroscope senses angular velocity"));
+  assert.ok(workspace.includes("sensor fusion combines wheel-encoder odometry and IMU measurements"));
+  assert.ok(workspace.includes("consistent units, timestamps, coordinate frames and measurement uncertainty"));
+  assert.ok(workspace.includes("https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/doc/state_estimation_nodes.rst"));
+  assert.ok(workspace.includes("https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"));
 });
