@@ -110,12 +110,13 @@ test("Wednesday introduces manipulator links, joint types, degrees of freedom, a
   assert.ok(workspace.includes("two-link planar-arm geometry"));
 });
 
-test("Thursday distinguishes the Arduino and upstream Nano ESP32 firmware indexes without recommending previews", () => {
-  assert.ok(workspace.includes("stable v1.29.0 (24 Aug 2026) remains the latest stable release"));
-  assert.ok(workspace.includes("Arduino’s curated index lists preview build 20261102-v1.30.0-preview.223.gc64f440d7c (2 Nov 2026)"));
-  assert.ok(workspace.includes("upstream MicroPython Nano ESP32 page lists the newer preview v1.30.0-preview.365.ga6c05fd7c9 (3 Dec 2026)"));
-  assert.ok(workspace.includes("These are distinct indexes and preview builds, not stable releases"));
-  assert.ok(workspace.includes("previews are not required and no firmware flashing is part of this study plan"));
+test("Thursday records current Arduino and upstream Nano ESP32 firmware listings without recommending previews", () => {
+  assert.ok(workspace.includes("Nano ESP32 MicroPython status checked 5 Dec 2026"));
+  assert.ok(workspace.includes("Arduino’s curated index search result lists preview build 20261117-v1.30.0-preview.298.g7622af7285 (17 Nov 2026)"));
+  assert.ok(workspace.includes("upstream MicroPython Nano ESP32 search result lists preview v1.30.0-preview.365.ga6c05fd7c9 (3 Dec 2026)"));
+  assert.ok(workspace.includes("directly parsed page still exposes the 26 Nov preview v1.30.0-preview.334.g6991212019"));
+  assert.ok(workspace.includes("preview strings are informational only"));
+  assert.ok(workspace.includes("no firmware flashing is part of this study plan"));
 });
 
 test("Friday introduces forward kinematics and distinguishes inverse kinematics", () => {
@@ -170,4 +171,24 @@ test("Friday introduces beginner IMU concepts and sensor fusion with primary ROS
   assert.ok(workspace.includes("consistent units, timestamps, coordinate frames and measurement uncertainty"));
   assert.ok(workspace.includes("https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/doc/state_estimation_nodes.rst"));
   assert.ok(workspace.includes("https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"));
+});
+
+
+test("Tuesday adds ESP32 ADC resolution, calibration and board-specific limits as supporting electronics", () => {
+  assert.ok(workspace.includes("ADC basics for sensor inputs"));
+  assert.ok(workspace.includes("default 12-bit raw width (4096 levels)"));
+  assert.ok(workspace.includes("reference-voltage variation, attenuation, calibration and noise"));
+  assert.ok(workspace.includes("never infer a safe pin range from ADC resolution"));
+  assert.ok(workspace.includes("https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/"));
+  assert.ok(workspace.includes("https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc_calibration.html"));
+});
+
+test("Friday adds ROS coordinate-frame conventions required for reliable IMU fusion", () => {
+  assert.ok(workspace.includes("ROS REP-103 uses a right-handed body frame with x forward, y left, z up"));
+  assert.ok(workspace.includes("distinguish robot/base_link, the IMU sensor frame and world/map/odom frames"));
+  assert.ok(workspace.includes("ENU and NED are different conventions and must not be mixed"));
+  assert.ok(workspace.includes("when no absolute yaw reference such as a magnetometer is available, yaw about the world-frame vertical axis can be arbitrary"));
+  assert.ok(workspace.includes("ROS REP-145 documents IMU sensor-frame and mounting conventions"));
+  assert.ok(workspace.includes("https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst"));
+  assert.ok(workspace.includes("https://reps.openrobotics.org/rep-0145/"));
 });
